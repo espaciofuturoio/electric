@@ -12,10 +12,10 @@ Our own agent runtime on top of Electric; how we keep it current: [FORK.md](FORK
 | Erlang/OTP | 29.1.2 | 29.1.3 (newest 29.x) |
 | Node (coordinator base `node:22-trixie-slim`, rebuilt weekly) | 22 | 22.23.5 |
 | Postgres (image smoke and boxes) | 18.7 | 18.7 |
-| `@earendil-works/pi-agent-core` (Pi; pi-durable shares the core) | ^0.85.1 | 1.6.0 |
+| `@earendil-works/pi-agent-core` (Pi; pi-durable shares the core) | ^0.85.1 | 1.7.0 |
 | `@durable-streams/server` | ^0.3.7 | 0.3.9 |
-| `@tanstack/db` | ^1.0.0-rc.1.5 | 1.0.0-rc.1.5 |
-| Latest image release | images-0.6.4-fork.e9b012c9a | — |
+| `@tanstack/db` | ^1.0.0-rc.1.5 | 1.0.0-rc.1.6 |
+| Latest image release | images-0.6.4-fork.602d20272.w20261130 | — |
 <!-- ef-versions:end -->
 
 <p align="center">
