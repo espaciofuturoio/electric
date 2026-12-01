@@ -70,6 +70,14 @@ fixed floor so the radar stays green. It is a transitive dependency only (`agent
 file whose command was quoted or had a space (GHSA-w3gc-668g-rf8f, fixed in 7.1.1). `.github/ef/check-cross-spawn.mjs`
 fails the first job of `ef-fork-images.yml` when the lockfile resolves 7.x < 7.1.1 or 6.x < 6.0.8.
 
+**`seroval` and `nanoid` in the `agents-server-ui` bundle (2026-12-01, fleet:SEC-BUMP-ELECTRIC, #90 and #92):** scope
+measured on the built `dist`: `seroval` (via `@tanstack/react-router` → `router-core`) is tree-shaken out, with 0 matches
+of `seroval`, `crossSerialize` or `deserialize(`, so the vulnerable `fromJSON` never ships; `nanoid` ships but the UI only
+calls the default `nanoid(n)` (never `customAlphabet`/`customRandom`), so the zero/negative-size loops are not reachable.
+Both are still raised (override `seroval@<1.6.8`, `nanoid@<3.3.18`, direct `nanoid ^3.3.18`) and
+`.github/ef/check-ui-deps.mjs` fails the first job of `ef-fork-images.yml` below 1.6.8 / 3.3.18. `zod` (#91) needs the
+3 → 4 jump (`z.record` takes two arguments in 4) and goes in its own PR.
+
 ## Staying current (owner 2026-11-14: «que nuestro fork trate de ir al día, con las dependencias»)
 
 A standing practice, not a one-off. Every piece runs from this repo's Actions; each has its rollback.
