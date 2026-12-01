@@ -7,7 +7,8 @@
 //                      GHSA-7rv5-mrxv-xcr9, GHSA-jp82-f5mq-hwhp (electric#90)
 //   nanoid  3.x >= 3.3.18
 //                      GHSA-xwg4-73v4-xw9w, GHSA-2v37-7h3g-55p8, GHSA-28wg-ghj8-5hjv (electric#92)
-//   zod is not checked here: other workspace packages keep zod 3 that is never served; electric#91 has its own PR.
+//   zod     >= 4.6.6 for packages/agents-server-ui only (GHSA-mrhx-c7xc-m3w5, electric#91): other workspace packages keep
+//           zod 3 that is never served, so the lockfile as a whole is not checked for it.
 //
 // Usage: node .github/ef/check-ui-deps.mjs [path/to/pnpm-lock.yaml]
 import { readFileSync } from 'node:fs'
@@ -49,6 +50,20 @@ for (const name of Object.keys(rules)) {
       bad.push(`${name} ${version} (need ${labels[name]})`)
 }
 
+// zod: the UI's resolved version, read from its importer block in the lockfile.
+const importer = text.match(
+  /^ {2}packages\/agents-server-ui:\n[\s\S]*?^ {6}zod:\n {8}specifier: .*\n {8}version: (\d+\.\d+\.\d+)/m
+)
+if (!importer) {
+  console.error(
+    `::error::no zod entry for packages/agents-server-ui in ${lockPath}: the lockfile format changed, fix this check`
+  )
+  process.exit(2)
+}
+const zodV = importer[1].split(`.`).map(Number)
+if (zodV[0] < 4 || (zodV[0] === 4 && lt(zodV, [4, 6, 6])))
+  bad.push(`zod ${importer[1]} in agents-server-ui (need >= 4.6.6)`)
+
 if (bad.length > 0) {
   console.error(
     `::error::${lockPath} resolves below the advisory floors: ${bad.join(`; `)}. ` +
@@ -56,6 +71,7 @@ if (bad.length > 0) {
   )
   process.exit(1)
 }
+console.log(`zod ${importer[1]} (agents-server-ui): at or above the floor`)
 for (const name of Object.keys(rules))
   console.log(
     `${name} ${[...seen[name]].sort().join(`, `)}: at or above the floor`
