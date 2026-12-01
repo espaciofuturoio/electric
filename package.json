@@ -77,6 +77,8 @@
       "undici@>=7.0.0 <7.30.1": "^7.30.1",
       "ws@>=8.0.0 <8.21.0": "^8.21.0",
       "zod@>=4.0.0 <4.6.6": "^4.6.6",
+      "seroval@<1.6.8": "^1.6.8",
+      "nanoid@>=3.0.0 <3.3.18": "^3.3.18",
       "@durable-streams/state": "https://github.com/espaciofuturoio/durable-streams/releases/download/state-0.3.2-tsdb1.1/durable-streams-state-0.3.2-tsdb1.1.tgz"
     }
   }

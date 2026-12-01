@@ -39,6 +39,8 @@ overrides:
   undici@>=7.0.0 <7.30.1: ^7.30.1
   ws@>=8.0.0 <8.21.0: ^8.21.0
   zod@>=4.0.0 <4.6.6: ^4.6.6
+  seroval@<1.6.8: ^1.6.8
+  nanoid@>=3.0.0 <3.3.18: ^3.3.18
   '@durable-streams/state': https://github.com/espaciofuturoio/durable-streams/releases/download/state-0.3.2-tsdb1.1/durable-streams-state-0.3.2-tsdb1.1.tgz
 
 patchedDependencies:
@@ -1586,8 +1588,8 @@ importers:
         specifier: ^12.9.0
         version: 12.9.0
       nanoid:
-        specifier: ^3.3.11
-        version: 3.3.11
+        specifier: ^3.3.18
+        version: 3.3.20
       pino:
         specifier: ^10.3.1
         version: 10.3.1
@@ -2130,8 +2132,8 @@ importers:
         specifier: ^11.16.1
         version: 11.17.2
       nanoid:
-        specifier: ^3.3.11
-        version: 3.3.11
+        specifier: ^3.3.18
+        version: 3.3.20
       prosemirror-commands:
         specifier: ^1.7.1
         version: 1.7.1
@@ -17609,18 +17611,8 @@ packages:
     resolution: {integrity: sha512-jtpsQDetTnvS2Ts1fiRdci5rx0VYws5jGyC+4IYOTnIQ/wwdf6JdomlHBwqC3bJYOvaKu0C2GSZ1A60anrYpaA==}
     engines: {node: '>=20.17'}
 
-  nanoid@3.3.11:
-    resolution: {integrity: sha512-N8SpfPUnUp1bK+PMYW8qSWdl9U+wwNWI4QKxOYDy9JAro3WMX7p2OeVRF9v+347pnakNevPmiHhNmZ2HbFA76w==}
-    engines: {node: ^10 || ^12 || ^13.7 || ^14 || >=15.0.1}
-    hasBin: true
-
   nanoid@3.3.20:
     resolution: {integrity: sha512-uKdg2G3GNCKQn9byYOpxbGqrT2fGO5KRt5J/8b3pok8rT6qxGWF6hxMyJiEYtAf+FVyYuD9hRaDqX5uPFYJ4ZQ==}
-    engines: {node: ^10 || ^12 || ^13.7 || ^14 || >=15.0.1}
-    hasBin: true
-
-  nanoid@3.3.7:
-    resolution: {integrity: sha512-eSRppjcPIatRIMC1U6UngP8XFcz8MQWGQdt1MTBQ7NaAmvXDfvNxbvWV3x2y6CdEUciCSsDHDQZbhYaB8QEo2g==}
     engines: {node: ^10 || ^12 || ^13.7 || ^14 || >=15.0.1}
     hasBin: true
 
@@ -19807,31 +19799,23 @@ packages:
     resolution: {integrity: sha512-16OL3NnUBw8JG1jBLUoZJsLnQq0n5Ua6aHalhJK4fMQkz1lqR7Osz1sA30trBtd9VUDc2NgkuRCn8+/pBwqZ+w==}
     engines: {node: '>=10'}
     peerDependencies:
-      seroval: ^1.0
+      seroval: ^1.6.8
 
   seroval-plugins@1.4.0:
     resolution: {integrity: sha512-zir1aWzoiax6pbBVjoYVd0O1QQXgIL3eVGBMsBsNmM8Ukq90yGaWlfx0AB9dTS8GPqrOrbXn79vmItCUP9U3BQ==}
     engines: {node: '>=10'}
     peerDependencies:
-      seroval: ^1.0
+      seroval: ^1.6.8
 
   seroval-plugins@1.5.2:
     resolution: {integrity: sha512-qpY0Cl+fKYFn4GOf3cMiq6l72CpuVaawb6ILjubOQ+diJ54LfOWaSSPsaswN8DRPIPW4Yq+tE1k5aKd7ILyaFg==}
     engines: {node: '>=10'}
     peerDependencies:
-      seroval: ^1.0
+      seroval: ^1.6.8
 
-  seroval@1.3.2:
-    resolution: {integrity: sha512-RbcPH1n5cfwKrru7v7+zrZvjLurgHhGyso3HTyGtRivGWgYjbOmGuivCQaORNELjNONoK35nj28EoWul9sb1zQ==}
-    engines: {node: '>=10'}
-
-  seroval@1.4.0:
-    resolution: {integrity: sha512-BdrNXdzlofomLTiRnwJTSEAaGKyHHZkbMXIywOh7zlzp4uZnXErEwl9XZ+N1hJSNpeTtNxWvVwN0wUzAIQ4Hpg==}
-    engines: {node: '>=10'}
-
-  seroval@1.5.2:
-    resolution: {integrity: sha512-xcRN39BdsnO9Tf+VzsE7b3JyTJASItIV1FVFewJKCFcW4s4haIKS3e6vj8PGB9qBwC7tnuOywQMdv5N4qkzi7Q==}
-    engines: {node: '>=10'}
+  seroval@1.8.3:
+    resolution: {integrity: sha512-9rx30nsFFRbzDx6Vdky87kv0S2/IGXhWwd8qH6V2O2/cdbtBNChE0qemRW+lFAN4uOPOgMbAw5cSsW/L6o9wIw==}
+    engines: {node: '>=20'}
 
   serve-static@1.16.2:
     resolution: {integrity: sha512-VqpjJZKadQB/PEbEwvFdO43Ax5dFBZ2UECszz8bQ7pi7wt//PWe1P6MN7eCnjsatYtBT6EuiClbjSWP2WrIoTw==}
@@ -30766,7 +30750,7 @@ snapshots:
       '@react-navigation/core': 7.12.3(react@19.1.0)
       escape-string-regexp: 4.0.0
       fast-deep-equal: 3.1.3
-      nanoid: 3.3.11
+      nanoid: 3.3.20
       react: 19.1.0
       react-native: 0.80.1(@babel/core@7.28.0)(@types/react@19.1.17)(react@19.1.0)
       use-latest-callback: 0.2.4(react@19.1.0)
@@ -30776,7 +30760,7 @@ snapshots:
       '@react-navigation/core': 7.12.3(react@19.1.0)
       escape-string-regexp: 4.0.0
       fast-deep-equal: 3.1.3
-      nanoid: 3.3.11
+      nanoid: 3.3.20
       react: 19.1.0
       react-native: 0.81.5(@babel/core@7.29.0)(@types/react@19.1.17)(react@19.1.0)
       use-latest-callback: 0.2.4(react@19.1.0)
@@ -32068,8 +32052,8 @@ snapshots:
       '@tanstack/history': 1.139.0
       '@tanstack/store': 0.8.0
       cookie-es: 2.0.0
-      seroval: 1.4.0
-      seroval-plugins: 1.4.0(seroval@1.4.0)
+      seroval: 1.8.3
+      seroval-plugins: 1.4.0(seroval@1.8.3)
       tiny-invariant: 1.3.3
       tiny-warning: 1.0.3
 
@@ -32077,8 +32061,8 @@ snapshots:
     dependencies:
       '@tanstack/history': 1.161.6
       cookie-es: 3.1.1
-      seroval: 1.5.2
-      seroval-plugins: 1.5.2(seroval@1.5.2)
+      seroval: 1.8.3
+      seroval-plugins: 1.5.2(seroval@1.8.3)
 
   '@tanstack/router-devtools-core@1.139.7(@tanstack/router-core@1.168.15)(@types/node@22.19.1)(csstype@3.2.4)(jiti@2.6.1)(lightningcss@1.30.1)(solid-js@1.9.7)(terser@5.51.4)(tsx@4.20.3)(yaml@2.9.1)':
     dependencies:
@@ -32171,7 +32155,7 @@ snapshots:
     dependencies:
       '@tanstack/router-core': 1.139.7
       '@tanstack/start-storage-context': 1.139.7
-      seroval: 1.4.0
+      seroval: 1.8.3
       tiny-invariant: 1.3.3
       tiny-warning: 1.0.3
 
@@ -32214,7 +32198,7 @@ snapshots:
       '@tanstack/start-client-core': 1.139.7
       '@tanstack/start-storage-context': 1.139.7
       h3-v2: h3@2.0.0-beta.5(crossws@0.4.3(srvx@0.9.8))
-      seroval: 1.4.0
+      seroval: 1.8.3
       tiny-invariant: 1.3.3
     transitivePeerDependencies:
       - crossws
@@ -37876,7 +37860,7 @@ snapshots:
       expo-server: 1.0.7
       fast-deep-equal: 3.1.3
       invariant: 2.2.4
-      nanoid: 3.3.11
+      nanoid: 3.3.20
       query-string: 7.1.3
       react: 19.1.0
       react-fast-compare: 3.2.2
@@ -41559,11 +41543,7 @@ snapshots:
 
   nano-spawn@1.0.3: {}
 
-  nanoid@3.3.11: {}
-
   nanoid@3.3.20: {}
-
-  nanoid@3.3.7: {}
 
   nanostores@1.5.5: {}
 
@@ -42639,13 +42619,13 @@ snapshots:
 
   postcss@8.4.31:
     dependencies:
-      nanoid: 3.3.11
+      nanoid: 3.3.20
       picocolors: 1.1.1
       source-map-js: 1.2.2
 
   postcss@8.4.47:
     dependencies:
-      nanoid: 3.3.7
+      nanoid: 3.3.20
       picocolors: 1.1.1
       source-map-js: 1.2.2
 
@@ -44414,23 +44394,19 @@ snapshots:
     dependencies:
       randombytes: 2.1.0
 
-  seroval-plugins@1.3.3(seroval@1.3.2):
+  seroval-plugins@1.3.3(seroval@1.8.3):
     dependencies:
-      seroval: 1.3.2
+      seroval: 1.8.3
 
-  seroval-plugins@1.4.0(seroval@1.4.0):
+  seroval-plugins@1.4.0(seroval@1.8.3):
     dependencies:
-      seroval: 1.4.0
+      seroval: 1.8.3
 
-  seroval-plugins@1.5.2(seroval@1.5.2):
+  seroval-plugins@1.5.2(seroval@1.8.3):
     dependencies:
-      seroval: 1.5.2
+      seroval: 1.8.3
 
-  seroval@1.3.2: {}
-
-  seroval@1.4.0: {}
-
-  seroval@1.5.2: {}
+  seroval@1.8.3: {}
 
   serve-static@1.16.2:
     dependencies:
@@ -44735,8 +44711,8 @@ snapshots:
   solid-js@1.9.7:
     dependencies:
       csstype: 3.2.4
-      seroval: 1.3.2
-      seroval-plugins: 1.3.3(seroval@1.3.2)
+      seroval: 1.8.3
+      seroval-plugins: 1.3.3(seroval@1.8.3)
 
   sonic-boom@4.2.1:
     dependencies:

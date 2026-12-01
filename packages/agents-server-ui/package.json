@@ -30,7 +30,7 @@
     "katex": "^0.18.2",
     "lucide-react": "^0.561.0",
     "mermaid": "^11.14.0",
-    "nanoid": "^3.3.11",
+    "nanoid": "^3.3.18",
     "prosemirror-commands": "^1.7.1",
     "prosemirror-keymap": "^1.2.3",
     "prosemirror-model": "^1.25.7",
