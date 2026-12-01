@@ -75,8 +75,9 @@ measured on the built `dist`: `seroval` (via `@tanstack/react-router` → `route
 of `seroval`, `crossSerialize` or `deserialize(`, so the vulnerable `fromJSON` never ships; `nanoid` ships but the UI only
 calls the default `nanoid(n)` (never `customAlphabet`/`customRandom`), so the zero/negative-size loops are not reachable.
 Both are still raised (override `seroval@<1.6.8`, `nanoid@<3.3.18`, direct `nanoid ^3.3.18`) and
-`.github/ef/check-ui-deps.mjs` fails the first job of `ef-fork-images.yml` below 1.6.8 / 3.3.18. `zod` (#91) needs the
-3 → 4 jump (`z.record` takes two arguments in 4) and goes in its own PR.
+`.github/ef/check-ui-deps.mjs` fails the first job of `ef-fork-images.yml` below 1.6.8 / 3.3.18. `zod` (#91) is a separate
+PR: the UI moves 3.25.76 → 4.6.7 (`z.record` takes two arguments in 4; `agents-runtime` was already on 4), and the same check
+floors the UI's zod at 4.6.6.
 
 ## Staying current (owner 2026-11-14: «que nuestro fork trate de ir al día, con las dependencias»)
 

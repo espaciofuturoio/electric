@@ -63,8 +63,8 @@ const entitySchema = z.object({
   url: z.string(),
   type: z.string(),
   status: z.enum(ENTITY_STATUSES),
-  tags: z.record(z.string()).default({}),
-  spawn_args: z.record(z.unknown()).default({}),
+  tags: z.record(z.string(), z.string()).default({}),
+  spawn_args: z.record(z.string(), z.unknown()).default({}),
   sandbox: z
     .object({ profile: z.string(), key: z.string().optional() })
     .nullable()
@@ -73,8 +73,8 @@ const entitySchema = z.object({
   parent: z.string().nullable(),
   created_by: z.string().nullable().optional(),
   type_revision: z.coerce.number().nullable().optional(),
-  inbox_schemas: z.record(z.unknown()).nullable().optional(),
-  state_schemas: z.record(z.unknown()).nullable().optional(),
+  inbox_schemas: z.record(z.string(), z.unknown()).nullable().optional(),
+  state_schemas: z.record(z.string(), z.unknown()).nullable().optional(),
   created_at: z.coerce.number(),
   updated_at: z.coerce.number(),
 })
@@ -83,8 +83,8 @@ const entityTypeSchema = z.object({
   name: z.string(),
   description: z.string(),
   creation_schema: z.unknown().nullable(),
-  inbox_schemas: z.record(z.unknown()).nullable(),
-  state_schemas: z.record(z.unknown()).nullable(),
+  inbox_schemas: z.record(z.string(), z.unknown()).nullable(),
+  state_schemas: z.record(z.string(), z.unknown()).nullable(),
   slash_commands: z
     .array(
       z.object({
@@ -107,6 +107,7 @@ const entityTypeSchema = z.object({
   serve_endpoint: z.string().nullable(),
   externally_writable_collections: z
     .record(
+      z.string(),
       z.object({ type: z.string(), contract: z.string().optional() }).partial()
     )
     .nullable()
