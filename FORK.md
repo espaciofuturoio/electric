@@ -62,6 +62,14 @@ coordinator is proven by `ef-fork-images.yml`'s smoke on the new images.
   touch examples and the desktop app.
 - Upstream advisories GHSA-m4f6 (1.7.12), GHSA-c82q (1.6.10), GHSA-h5rg (1.5.0): already in the 1.8.1 base.
 
+**`cross-spawn` (2026-12-01, fleet:SEC-CROSS-SPAWN):** GHSA-ghv9-86vm-4v8m (critical, batch-file command injection) is
+Windows-only and the images are Linux, so it was never reachable here; the override still holds the lockfile above the
+fixed floor so the radar stays green. It is a transitive dependency only (`agents-server` → `pi-agent-core` → `pi-ai` →
+`@google/genai` → `@modelcontextprotocol/sdk`, and `agents-mcp` → the SDK, whose `StdioClientTransport` runs the
+`mcp.json` command). The floor is **7.1.1, not 7.1.0**: 7.1.0 (the first release the advisory names) still missed a batch
+file whose command was quoted or had a space (GHSA-w3gc-668g-rf8f, fixed in 7.1.1). `.github/ef/check-cross-spawn.mjs`
+fails the first job of `ef-fork-images.yml` when the lockfile resolves 7.x < 7.1.1 or 6.x < 6.0.8.
+
 ## Staying current (owner 2026-11-14: «que nuestro fork trate de ir al día, con las dependencias»)
 
 A standing practice, not a one-off. Every piece runs from this repo's Actions; each has its rollback.
