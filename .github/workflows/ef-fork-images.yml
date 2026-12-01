@@ -66,6 +66,8 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: ${{ inputs.ref || github.sha }}
+      - name: Lockfile floor (cross-spawn, fleet:SEC-CROSS-SPAWN)
+        run: node .github/ef/check-cross-spawn.mjs
       - name: Derive tags
         id: v
         run: |
