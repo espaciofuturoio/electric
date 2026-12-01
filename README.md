@@ -15,7 +15,7 @@ Our own agent runtime on top of Electric; how we keep it current: [FORK.md](FORK
 | `@earendil-works/pi-agent-core` (Pi; pi-durable shares the core) | ^0.85.1 | 1.7.0 |
 | `@durable-streams/server` | ^0.3.7 | 0.3.9 |
 | `@tanstack/db` | ^1.0.0-rc.1.5 | 1.0.0-rc.1.6 |
-| Latest image release | images-0.6.4-fork.602d20272.w20261130 | — |
+| Latest image release | images-0.6.4-fork.a1350ade2 | — |
 <!-- ef-versions:end -->
 
 <p align="center">
