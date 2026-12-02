@@ -14,8 +14,8 @@ Our own agent runtime on top of Electric; how we keep it current: [FORK.md](FORK
 | Postgres (image smoke and boxes) | 18.7 | 18.7 |
 | `@earendil-works/pi-agent-core` (Pi; pi-durable shares the core) | ^0.85.1 | 1.7.0 |
 | `@durable-streams/server` | ^0.3.7 | 0.3.9 |
-| `@tanstack/db` | ^1.0.0-rc.1.5 | 1.0.0-rc.1.6 |
-| Latest image release | images-0.6.4-fork.e506bfed3 | — |
+| `@tanstack/db` | ^1.0.0-rc.1.5 | 1.0.0-rc.1.7 |
+| Latest image release | images-0.6.4-fork.fc5867e1b | — |
 <!-- ef-versions:end -->
 
 <p align="center">
