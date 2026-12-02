@@ -70,6 +70,8 @@ jobs:
         run: node .github/ef/check-cross-spawn.mjs
       - name: Lockfile floor (seroval, nanoid; fleet:SEC-BUMP-ELECTRIC)
         run: node .github/ef/check-ui-deps.mjs
+      - name: Lockfile floor (tar via e2b; fleet:TAR-ELECTRIC)
+        run: node .github/ef/check-tar.mjs
       - name: Derive tags
         id: v
         run: |
