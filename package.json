@@ -46,7 +46,7 @@
       "@hono/node-server@>=1.0.0 <1.19.18": "^1.19.19",
       "@modelcontextprotocol/sdk>@hono/node-server": "^2.1.11",
       "glob@>=11.0.0 <14.0.2": "^14.0.2",
-      "minimatch@>=10.0.0 <11.0.1": "^11.0.1",
+      "minimatch@>=10.0.0 <11.0.10": "^11.0.10",
       "fast-uri@<3.1.9": "^3.1.9",
       "@fastify/busboy@>=3.0.0 <3.2.2": "^3.2.5",
       "@modelcontextprotocol/sdk@<1.32.0": "^1.32.2",
