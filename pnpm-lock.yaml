@@ -8,7 +8,7 @@ overrides:
   '@hono/node-server@>=1.0.0 <1.19.18': ^1.19.19
   '@modelcontextprotocol/sdk>@hono/node-server': ^2.1.11
   glob@>=11.0.0 <14.0.2: ^14.0.2
-  minimatch@>=10.0.0 <11.0.1: ^11.0.1
+  minimatch@>=10.0.0 <11.0.10: ^11.0.10
   fast-uri@<3.1.9: ^3.1.9
   '@fastify/busboy@>=3.0.0 <3.2.2': ^3.2.5
   '@modelcontextprotocol/sdk@<1.32.0': ^1.32.2
@@ -17480,8 +17480,8 @@ packages:
     resolution: {integrity: sha512-r9deDe9p5FJUPZAk3A59wGH7Ii9YrjjWw0jmw/liSbHl2CHiyXj6FcDXDu2K3TjVAXqiJdaw3xxwlZZr9E6nHg==}
     hasBin: true
 
-  minimatch@11.0.9:
-    resolution: {integrity: sha512-KCFkfyjqerNlSstjlhIGNXIKZGA/6O4V4RlhZ+Dsr621SPPw0mzlypE9D9ZOoPiVefHID+j7/XuMMlqfD/F60Q==}
+  minimatch@11.0.10:
+    resolution: {integrity: sha512-L3/cjhQ5E6lft0VCp/2mO3Ic74RnutKy3rz7iGwp/6w1hKcO262g2rbfacFyw6eBig5OdI0nu5PpuA0/WQs9Tw==}
     engines: {node: 20 || >=22}
 
   minimatch@3.1.2:
@@ -27255,7 +27255,7 @@ snapshots:
       getenv: 2.0.0
       glob: 14.0.6
       ignore: 5.3.2
-      minimatch: 11.0.9
+      minimatch: 11.0.10
       p-limit: 3.1.0
       resolve-from: 5.0.0
       semver: 7.7.4
@@ -34345,7 +34345,7 @@ snapshots:
       js-yaml: 4.3.2
       json5: 2.2.3
       lazy-val: 1.0.5
-      minimatch: 11.0.9
+      minimatch: 11.0.10
       plist: 3.1.0
       proper-lockfile: 4.1.2
       resedit: 1.7.2
@@ -38621,7 +38621,7 @@ snapshots:
 
   glob@14.0.6:
     dependencies:
-      minimatch: 11.0.9
+      minimatch: 11.0.10
       minipass: 7.1.3
       path-scurry: 3.0.0
 
@@ -41429,7 +41429,7 @@ snapshots:
 
   mini-svg-data-uri@1.4.4: {}
 
-  minimatch@11.0.9:
+  minimatch@11.0.10:
     dependencies:
       '@isaacs/nonrecursive-glob-match': 1.1.0
       brace-expansion: 5.1.0
@@ -45467,7 +45467,7 @@ snapshots:
     dependencies:
       '@istanbuljs/schema': 0.1.3
       glob: 10.4.5
-      minimatch: 11.0.9
+      minimatch: 11.0.10
 
   text-table@0.2.0: {}
 
@@ -45672,7 +45672,7 @@ snapshots:
 
   ts-declaration-location@1.0.5(typescript@5.6.3):
     dependencies:
-      minimatch: 11.0.9
+      minimatch: 11.0.10
       typescript: 5.6.3
 
   ts-dedent@2.2.0: {}
@@ -46627,7 +46627,7 @@ snapshots:
       markdown-it: 14.1.0
       markdown-title: 1.0.2
       millify: 6.1.0
-      minimatch: 11.0.9
+      minimatch: 11.0.10
       path-to-regexp: 8.4.2
       picocolors: 1.1.1
       pretty-bytes: 7.1.0
