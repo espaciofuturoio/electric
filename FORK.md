@@ -30,6 +30,9 @@ and telemetry 1.4.2→1.4.3 as their dependants. Still open in `mix hex.audit`: 
 (IS in the prod release, via opentelemetry_exporter → tls_certificate_check; only an OTLP/TLS export would verify a certificate
 with it and no stack configures one, so unreachable). Review both when the pins can move.
 
+`1.8.1-ef.4` (2026-12-11, fleet:WS-SEC-PHX2): a security dependency update of two Hex packages that come in through
+`phoenix_live_dashboard`; nothing else in the lock moved (`mix.lock` diff: two lines).
+
 Candidates, not applied:
 - `1bdae5c2a` on `main` — LiveDashboard Metrics page + request logger for the sync service.
 
