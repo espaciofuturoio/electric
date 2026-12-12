@@ -33,6 +33,9 @@ with it and no stack configures one, so unreachable). Review both when the pins 
 `1.8.1-ef.4` (2026-12-11, fleet:WS-SEC-PHX2): a security dependency update of two Hex packages that come in through
 `phoenix_live_dashboard`; nothing else in the lock moved (`mix.lock` diff: two lines).
 
+`1.8.1-ef.5` (2026-12-12, fleet:WS-SEC-PHX3): a security dependency update of two more transitive Hex packages;
+nothing else in the lock moved (`mix.lock` diff: two lines).
+
 Candidates, not applied:
 - `1bdae5c2a` on `main` — LiveDashboard Metrics page + request logger for the sync service.
 
