@@ -8,6 +8,7 @@ Inputs, all from the environment, never on a command line:
 | Variable | What it is |
 | --- | --- |
 | `GHCR_TOKEN_SECRET` | Name of the secret-store entry that holds a registry token with package write on `electric-sync-service` |
+| `GHCR_TOKEN_PROJECT` | Project of the secret store that holds it |
 | `GCP_ACCOUNT` | Account the secret store is read with |
 | `FLY_API_TOKEN` | Deploy token scoped to the one app that runs the image |
 

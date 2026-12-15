@@ -6,8 +6,8 @@
 #   build-sync-image.sh [--no-push] TAG  build, smoke, then push (idempotent: a tag already in the registry is never overwritten)
 #
 # TAG is the release tag without prefix, e.g. 1.8.1-ef.8; run from a checkout of the commit tagged sync-service-v<TAG>.
-# Registry credentials: GCP Secret Manager over stdin, never on a command line. Set GHCR_TOKEN_SECRET (secret name, a token
-# with package write on espaciofuturoio/electric-sync-service) and, as everywhere, GCP_ACCOUNT (~/.config/house/secrets.env).
+# Registry credentials: GCP Secret Manager over stdin, never on a command line. Required environment: GHCR_TOKEN_SECRET (secret name, a token
+# with package write on espaciofuturoio/electric-sync-service), GHCR_TOKEN_PROJECT (the secret store's project) and GCP_ACCOUNT.
 # Run it on hel1 or a volatile host (hz-volatile.sh), not on the Mac.
 set -euo pipefail
 
@@ -30,10 +30,10 @@ need docker; need git; need curl
 docker buildx version >/dev/null 2>&1 || { echo "missing: docker buildx"; missing=1; }
 [[ -f "$ROOT/packages/sync-service/Dockerfile" ]] || { echo "missing: packages/sync-service/Dockerfile (run inside the fork)"; missing=1; }
 [[ "$(uname -s)" == Linux ]] || { echo "not Linux: build on hel1 or a volatile host, not on the Mac"; missing=1; }
-if [[ -n "${GHCR_TOKEN_SECRET:-}" && -n "${GCP_ACCOUNT:-}" ]]; then
+if [[ -n "${GHCR_TOKEN_SECRET:-}" && -n "${GHCR_TOKEN_PROJECT:-}" && -n "${GCP_ACCOUNT:-}" ]]; then
   command -v gcloud >/dev/null || { echo "missing: gcloud"; missing=1; }
 else
-  echo "missing: GHCR_TOKEN_SECRET / GCP_ACCOUNT (source ~/.config/house/secrets.env)"; missing=1
+  echo "missing: environment GHCR_TOKEN_SECRET, GHCR_TOKEN_PROJECT and GCP_ACCOUNT must all be set"; missing=1
 fi
 tag_exists() { docker buildx imagetools inspect "$IMAGE:$TAG" >/dev/null 2>&1; }
 if tag_exists; then echo "registry: $IMAGE:$TAG already exists (never overwritten)"; else echo "registry: $IMAGE:$TAG not published"; fi
@@ -73,7 +73,7 @@ echo "smoke passed"
 [[ $PUSH == 1 ]] || { echo "--no-push: not pushed"; exit 0; }
 
 DC="$(mktemp -d)"; trap 'cleanup; rm -rf "$DC"' EXIT
-tok() { gcloud secrets versions access latest --secret="$GHCR_TOKEN_SECRET" --project=naye-tours --account="$GCP_ACCOUNT"; }
+tok() { gcloud secrets versions access latest --secret="$GHCR_TOKEN_SECRET" --project="$GHCR_TOKEN_PROJECT" --account="$GCP_ACCOUNT"; }
 user="$(tok | { read -r t; curl -s -H "Authorization: Bearer $t" https://api.github.com/user | sed -n 's/.*"login": *"\([^"]*\)".*/\1/p' | head -1; })"
 tok | DOCKER_CONFIG="$DC" docker login ghcr.io -u "$user" --password-stdin >/dev/null
 DOCKER_CONFIG="$DC" docker push "$IMAGE:$TAG"
