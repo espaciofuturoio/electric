@@ -50,7 +50,7 @@ docker buildx build --platform linux/amd64 \
   -f "$ROOT/packages/sync-service/Dockerfile" -t "$IMAGE:$TAG" --load "$ROOT/packages/sync-service"
 
 # Smoke: same checks as the workflow (shape round-trip, secret bypass paths answer 401).
-N=ef-smoke-$$; cleanup() { docker rm -f "$N-pg" "$N-open" "$N-locked" >/dev/null 2>&1 || true; docker network rm "$N" >/dev/null 2>&1 || true; }
+N=ef-smoke-$$; cleanup() { docker rm -fv "$N-pg" "$N-open" "$N-locked" >/dev/null 2>&1 || true; docker network rm "$N" >/dev/null 2>&1 || true; }
 trap cleanup EXIT
 docker network create "$N" >/dev/null
 docker run -d --name "$N-pg" --network "$N" -e POSTGRES_PASSWORD=pw postgres:17 -c wal_level=logical >/dev/null
